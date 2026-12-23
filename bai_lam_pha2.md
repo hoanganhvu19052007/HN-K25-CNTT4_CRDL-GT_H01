@@ -5,7 +5,7 @@
 - **Lớp:CNTT4**
 - **Link repository:https://github.com/hoanganhvu19052007/HN-K25-CNTT4_CRDL-GT_H01.git**
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):ChatGPT**
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:https://chatgpt.com/share/6b2b820e-cd00-83ec-ac1a-d107a26006a3**
 
 ## 4.6. Máy rời hàng chờ
 
