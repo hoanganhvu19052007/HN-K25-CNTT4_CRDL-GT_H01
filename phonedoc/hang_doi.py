@@ -1,9 +1,3 @@
-"""Mục 4.2 (Pha 1) và Mục 4.6 (Pha 2): hàng máy chờ kiểm tra của cửa hàng PhoneDoc.
-
-Máy đến trước được kiểm tra trước. Mỗi phần tử trong hàng là mã bảo hành (chuỗi).
-LinkedQueue lưu dữ liệu bằng các Node nối nhau (head, tail); không dùng list hay collections.deque bên trong.
-"""
-
 
 class Node:
     def __init__(self, value, next=None):
@@ -13,22 +7,19 @@ class Node:
 
 class LinkedQueue:
     def __init__(self):
-        self.head = None    # node đầu hàng (máy sắp được kiểm tra)
-        self.tail = None    # node cuối hàng (máy vừa đến)
+        self.head = None
+        self.tail = None
         self._size = 0
 
     def is_empty(self):
-        """Có sẵn."""
         return self.head is None
 
     def peek(self):
-        """Có sẵn. Trả về giá trị ở đầu hàng, không lấy ra."""
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
         return self.head.value
 
     def to_list(self):
-        """Có sẵn. Trả về list các giá trị từ đầu đến cuối hàng (dùng khi chạy thử)."""
         ket_qua = []
         current = self.head
         while current is not None:
@@ -38,38 +29,63 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
         new_value = Node(value)
-        if self.is_empty() == 0:  
+
+        if self.is_empty():
             self.head = new_value
             self.tail = new_value
         else:
             self.tail.next = new_value
             self.tail = new_value
+
         self._size += 1
 
-
-
     def dequeue(self):
-        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
-        if self.is_empty() == 0:
-            raise("Hàng đợi rỗng")
+        """Lấy phần tử đầu hàng trong O(1)."""
+        if self.is_empty():
+            raise IndexError("hàng đợi rỗng")
+
         value = self.head.value
         self.head = self.head.next
-        if self.is_empty() == 0:
+
+        if self.head is None:
             self.tail = None
+
         self._size -= 1
         return value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
         return self._size
 
     def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        """Bỏ node đầu tiên có giá trị value."""
+        current = self.head
+        previous = None
+
+        # Tìm node đầu tiên có giá trị cần xóa
+        while current is not None:
+            if current.value == value:
+
+                # Trường hợp 1: Xóa node đầu hàng
+                if previous is None:
+                    self.head = current.next
+
+                # Trường hợp 2: Xóa node ở giữa hoặc cuối
+                else:
+                    previous.next = current.next
+
+                # Nếu xóa node cuối thì cập nhật tail
+                if current == self.tail:
+                    self.tail = previous
+
+                # Giảm số lượng phần tử
+                self._size -= 1
+
+                return True
+
+            previous = current
+            current = current.next
+
+        # Không tìm thấy value
+        return False
